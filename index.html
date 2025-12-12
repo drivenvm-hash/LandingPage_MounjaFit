@@ -1,491 +1,490 @@
-import React, { useState } from 'react';
-import { 
-  Flame, 
-  Scale, 
-  Ban, 
-  Zap, 
-  CheckCircle2, 
-  Star, 
-  ChevronDown, 
-  ChevronUp, 
-  MessageCircle,
-  ShieldCheck,
-  Truck,
-  Timer,
-  X,
-  Code,
-  Copy,
-  AlertTriangle,
-  ArrowRight
-} from 'lucide-react';
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MounjaFit - Ativador Metabólico Natural</title>
+    <meta name="description" content="Ative o efeito Mounja no seu metabolismo com MounjaFit. Fórmula natural para queima acelerada.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
 
-// --- CORES (Baseadas no Rótulo MounjaFit) ---
-const theme = {
-  colors: {
-    primaryPurple: '#5D3A75', // Roxo do rótulo
-    accentRed: '#D82C2C',     // Vermelho da faixa superior
-    lightBg: '#F8F5FA',       // Fundo levemente arroxeado
-    white: '#FFFFFF',
-    textDark: '#2D2D2D',
-    gold: '#FFD700'
-  }
-};
+    <!-- Configuração de Cores Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primaryPurple: '#5D3A75',
+                        primaryPurpleHover: '#4a2e5e',
+                        accentRed: '#D82C2C',
+                        accentRedHover: '#b02222',
+                        lightBg: '#F8F5FA',
+                    },
+                    animation: {
+                        'bounce-slow': 'bounce 3s infinite',
+                    }
+                }
+            }
+        }
+    </script>
 
-// --- COPYWRITING (Focado em Emagrecimento Potente/Alternativa Natural) ---
-const pageData = {
-  hero: {
-    badge: "FÓRMULA AVANÇADA • 100% NATURAL",
-    headline: "Ative o 'Efeito Mounja' no seu Metabolismo",
-    subheadline: "A combinação potente de Laranja Moro, Cromo e Café Verde que destrava a queima de gordura sem efeitos colaterais.",
-    cta: "QUERO SECAR AGORA",
-    alert: "ÚLTIMAS UNIDADES DO LOTE PROMOCIONAL"
-  },
-  benefits: [
-    { title: "Queima Acelerada", text: "Transforma gordura estocada em energia com a termogênese do Café Verde.", icon: <Flame /> },
-    { title: "Fim da Compulsão", text: "O Picolinato de Cromo bloqueia o desejo incontrolável por doces.", icon: <Ban /> },
-    { title: "Redução de Medidas", text: "A Laranja Moro atua diretamente na gordura abdominal resistente.", icon: <Scale /> },
-    { title: "Ansiedade Zero", text: "Contém L-Teanina para manter você focado e tranquilo durante o processo.", icon: <Zap /> }
-  ],
-  ingredients: [
-    "Laranja Moro", "Café Verde", "Picolinato de Cromo", 
-    "Feno Grego", "L-Teanina", "Curcumina"
-  ],
-  pricing: [
-    { 
-      id: 1, 
-      title: "EXPERIMENTAR", 
-      qtd: "1 Pote", 
-      subtext: "Para perder até 3kg",
-      price: "148,00", 
-      oldPrice: "197,00",
-      highlight: false 
-    },
-    { 
-      id: 2, 
-      title: "KIT QUEIMA TOTAL", 
-      qtd: "LEVE 4, PAGUE 2", 
-      subtext: "OFERTA RELÂMPAGO (2 Potes + 2 Grátis)",
-      price: "178,00", 
-      oldPrice: "596,00",
-      highlight: true,
-      tag: "ESTOQUE LIMITADO 🚨"
-    },
-    { 
-      id: 3, 
-      title: "TRATAMENTO PADRÃO", 
-      qtd: "2 Potes", 
-      subtext: "Para perder até 6kg",
-      price: "248,00", 
-      oldPrice: "394,00",
-      highlight: false 
-    },
-    { 
-      id: 4, 
-      title: "TRATAMENTO LONGO", 
-      qtd: "3 Potes", 
-      subtext: "Manutenção completa",
-      price: "398,00", 
-      oldPrice: "591,00",
-      highlight: false 
-    }
-  ],
-  faq: [
-    { q: "O MounjaFit tem efeitos colaterais?", a: "Não. Diferente dos injetáveis sintéticos, o MounjaFit é 100% natural, composto por superalimentos e minerais, sem causar náuseas ou 'efeito rebote'." },
-    { q: "Quantas cápsulas devo tomar?", a: "Apenas 1 cápsula por dia, preferencialmente pela manhã para ativar o metabolismo o dia todo." },
-    { q: "Em quanto tempo vejo resultados?", a: "Nossos clientes relatam redução de inchaço em 7 dias e perda de peso visível a partir da 3ª semana de uso contínuo." },
-    { q: "A oferta Leve 4 Pague 2 é real?", a: "Sim! É uma promoção de lançamento limitada ao estoque atual. Ao acabar, o preço voltará ao normal (R$ 596,00)." }
-  ]
-};
+    <style>
+        /* Estilos adicionais para detalhes finos */
+        body {
+            -webkit-font-smoothing: antialiased;
+        }
+        .text-shadow {
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-800 font-sans overflow-x-hidden">
 
-// --- COMPONENTES ---
+    <!-- TARJA DE URGÊNCIA -->
+    <div class="bg-accentRed text-white text-center py-2 text-xs md:text-sm font-bold uppercase tracking-widest flex justify-center items-center gap-2 px-4">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+        </svg>
+        <span>Promoção "Leve 4 Pague 2" ativa por tempo limitado!</span>
+    </div>
 
-const Button = ({ children, pulse, red, className, onClick }) => (
-  <button 
-    onClick={onClick}
-    className={`
-      flex items-center justify-center gap-2 px-6 py-4 rounded-lg font-bold text-lg uppercase tracking-wide transition-all duration-300 transform hover:scale-105 shadow-xl w-full md:w-auto
-      ${red 
-        ? 'bg-[#D82C2C] text-white hover:bg-[#b02222]' 
-        : 'bg-[#5D3A75] text-white hover:bg-[#4a2e5e]'}
-      ${pulse ? 'animate-pulse' : ''}
-      ${className}
-    `}
-  >
-    {children} <ArrowRight size={20} />
-  </button>
-);
-
-const Badge = ({ children }) => (
-  <span className="inline-block bg-purple-100 text-[#5D3A75] px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-4 border border-purple-200">
-    {children}
-  </span>
-);
-
-// --- APP PRINCIPAL ---
-
-export default function App() {
-  const [openFaq, setOpenFaq] = useState(null);
-  const [showJsonModal, setShowJsonModal] = useState(false);
-  const [copied, setCopied] = useState(false);
-
-  // JSON ESTRUTURA ELEMENTOR
-  const elementorJsonStructure = {
-    page_name: "MounjaFit Landing Page",
-    colors: { primary: "#5D3A75", secondary: "#D82C2C", bg: "#FFFFFF" },
-    sections: [
-      {
-        type: "section",
-        name: "Hero Section",
-        elements: [
-            { widget: "Heading", content: pageData.hero.headline, style: "H1, Purple, Bold" },
-            { widget: "Text Editor", content: pageData.hero.subheadline },
-            { widget: "Button", content: pageData.hero.cta, link: "#offer", style: "Red, Large" },
-            { widget: "Image", content: "MounjaFit Bottle Mockup" }
-        ]
-      },
-      {
-        type: "section",
-        name: "Benefits",
-        elements: [
-            { widget: "Icon Box Grid", items: pageData.benefits }
-        ]
-      },
-      {
-        type: "section",
-        name: "Offer Section",
-        elements: [
-            { widget: "Heading", content: "Escolha seu Kit" },
-            { widget: "Pricing Table", items: pageData.pricing }
-        ]
-      }
-    ]
-  };
-
-  const copyToClipboard = () => {
-    navigator.clipboard.writeText(JSON.stringify(elementorJsonStructure, null, 2));
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
-
-  return (
-    <div className="font-sans text-[#2D2D2D] bg-white overflow-x-hidden">
-      
-      {/* TARJA DE URGÊNCIA */}
-      <div className="bg-[#D82C2C] text-white text-center py-2 text-xs md:text-sm font-bold uppercase tracking-widest flex justify-center items-center gap-2">
-        <AlertTriangle size={16} /> Promoção "Leve 4 Pague 2" ativa por tempo limitado!
-      </div>
-
-      {/* NAVBAR */}
-      <nav className="bg-white border-b border-gray-100 sticky top-0 z-50">
-        <div className="container mx-auto px-4 py-3 flex justify-between items-center">
-          <div className="flex items-center gap-2">
-            {/* Logo Simulado */}
-            <div className="flex items-center">
-               <span className="text-[#5D3A75] font-extrabold text-2xl tracking-tighter">Mounja</span>
-               <div className="bg-[#5D3A75] text-white px-1 ml-0.5 rounded-sm transform -skew-x-12">
-                 <span className="font-bold text-lg transform skew-x-12 block">Fit</span>
-               </div>
+    <!-- NAVBAR -->
+    <nav class="bg-white border-b border-gray-100 sticky top-0 z-50 shadow-sm">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <!-- Logo -->
+            <div class="flex items-center select-none">
+                <span class="text-primaryPurple font-extrabold text-2xl tracking-tighter">Mounja</span>
+                <div class="bg-primaryPurple text-white px-1 ml-0.5 rounded-sm transform -skew-x-12">
+                    <span class="font-bold text-lg transform skew-x-12 block">Fit</span>
+                </div>
             </div>
-          </div>
-          <button 
-             onClick={() => document.getElementById('offer').scrollIntoView({ behavior: 'smooth' })}
-             className="hidden md:block bg-[#5D3A75] text-white px-5 py-2 rounded-lg font-bold text-sm hover:bg-[#4a2e5e] transition"
-          >
-            GARANTIR DESCONTO
-          </button>
-        </div>
-      </nav>
-
-      {/* HERO SECTION */}
-      <section className="relative pt-12 pb-20 overflow-hidden bg-gradient-to-b from-[#F8F5FA] to-white">
-        <div className="container mx-auto px-4 grid md:grid-cols-2 gap-12 items-center">
-          
-          <div className="order-2 md:order-1 space-y-6">
-            <Badge>{pageData.hero.badge}</Badge>
-            <h1 className="text-4xl md:text-6xl font-extrabold leading-tight text-[#5D3A75]">
-              Ative o <span className="text-[#D82C2C]">"Efeito Mounja"</span> no seu Metabolismo
-            </h1>
-            <p className="text-lg text-gray-600 leading-relaxed border-l-4 border-[#D82C2C] pl-4">
-              {pageData.hero.subheadline}
-            </p>
             
-            <ul className="space-y-2 text-sm font-medium text-gray-700">
-               <li className="flex items-center gap-2"><CheckCircle2 size={18} className="text-green-500" /> Fórmula com Laranja Moro e Cromo</li>
-               <li className="flex items-center gap-2"><CheckCircle2 size={18} className="text-green-500" /> Zero Açúcar, Zero Glúten</li>
-               <li className="flex items-center gap-2"><CheckCircle2 size={18} className="text-green-500" /> Aprovado pela ANVISA</li>
-            </ul>
+            <!-- CTA Button Navbar -->
+            <button onclick="document.getElementById('offer').scrollIntoView({ behavior: 'smooth' })" 
+                class="hidden md:block bg-primaryPurple text-white px-5 py-2 rounded-lg font-bold text-sm hover:bg-primaryPurpleHover transition transform hover:scale-105">
+                GARANTIR DESCONTO
+            </button>
+        </div>
+    </nav>
 
-            <div className="pt-4">
-              <Button red pulse onClick={() => document.getElementById('offer').scrollIntoView({ behavior: 'smooth' })}>
-                {pageData.hero.cta}
-              </Button>
-              <div className="flex items-center gap-2 mt-3 text-xs text-gray-500">
-                <Truck size={14} /> Frete Rápido para todo Brasil
-              </div>
-            </div>
-          </div>
-
-          <div className="order-1 md:order-2 flex justify-center relative">
-             {/* Efeito de Fundo */}
-             <div className="absolute inset-0 bg-gradient-to-tr from-[#5D3A75] to-[#D82C2C] rounded-full blur-[80px] opacity-20 transform scale-75"></div>
-             
-             {/* Mockup Pote MounjaFit CSS */}
-             <div className="relative w-72 h-[22rem] z-10 transition-transform duration-500 hover:scale-105">
-                <div className="w-full h-full bg-white rounded-3xl shadow-2xl flex flex-col items-center overflow-hidden border border-gray-200 relative">
-                   {/* Tampa */}
-                   <div className="w-full h-16 bg-white border-b border-gray-300 shadow-sm z-20 flex flex-col justify-center gap-1 px-4">
-                      <div className="w-full h-[1px] bg-gray-200"></div>
-                      <div className="w-full h-[1px] bg-gray-200"></div>
-                      <div className="w-full h-[1px] bg-gray-200"></div>
-                   </div>
-                   
-                   {/* Rótulo */}
-                   <div className="absolute top-16 bottom-0 left-0 right-0 bg-white flex flex-col">
-                      {/* Faixa Vermelha Superior */}
-                      <div className="h-6 w-full bg-[#D82C2C]"></div>
-                      
-                      <div className="flex-1 flex flex-col items-center p-6 text-center">
-                         <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-4">HB Nutrition</p>
-                         
-                         {/* Logo MounjaFit */}
-                         <div className="mb-4">
-                           <span className="text-[#5D3A75] font-extrabold text-4xl tracking-tighter">Mounja</span>
-                           <span className="inline-block bg-[#5D3A75] text-white px-1 text-2xl font-bold transform -skew-x-12 -ml-1">Fit</span>
-                         </div>
-                         
-                         <p className="text-[10px] bg-gray-100 px-2 py-1 rounded text-[#D82C2C] font-bold mb-6">SUPLEMENTO ALIMENTAR EM CÁPSULAS</p>
-                         
-                         {/* Ícone Chama */}
-                         <div className="w-16 h-16 rounded-full border-2 border-[#5D3A75] flex items-center justify-center mb-2">
-                            <Flame className="text-[#5D3A75]" size={32} />
-                         </div>
-                         <p className="text-[8px] text-[#5D3A75] font-bold uppercase ring-1 ring-[#5D3A75] rounded-full px-2 py-0.5">Fonte de Cromo</p>
-                      </div>
-
-                      {/* Faixa Roxa Inferior */}
-                      <div className="h-10 w-full bg-[#5D3A75] flex items-center justify-center">
-                         <p className="text-white text-[10px] font-bold uppercase">Uso Oral | 60 Cápsulas</p>
-                      </div>
-                   </div>
-                </div>
+    <!-- HERO SECTION -->
+    <section class="relative pt-12 pb-20 overflow-hidden bg-gradient-to-b from-lightBg to-white">
+        <div class="container mx-auto px-4 grid md:grid-cols-2 gap-12 items-center">
+            
+            <!-- Texto Hero -->
+            <div class="order-2 md:order-1 space-y-6 animate-fade-in-up">
+                <span class="inline-block bg-purple-100 text-primaryPurple px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-2 border border-purple-200">
+                    FÓRMULA AVANÇADA • 100% NATURAL
+                </span>
                 
-                {/* Badge Flutuante */}
-                <div className="absolute -top-4 -right-4 bg-[#D82C2C] text-white w-20 h-20 rounded-full flex flex-col items-center justify-center shadow-lg animate-bounce border-4 border-white">
-                  <span className="text-xl font-bold">-5kg</span>
-                  <span className="text-[10px] uppercase">no 1º Mês</span>
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight text-primaryPurple">
+                    Ative o <span class="text-accentRed">"Efeito Mounja"</span> no seu Metabolismo
+                </h1>
+                
+                <p class="text-lg text-gray-600 leading-relaxed border-l-4 border-accentRed pl-4">
+                    A combinação potente de Laranja Moro, Cromo e Café Verde que destrava a queima de gordura sem efeitos colaterais.
+                </p>
+                
+                <ul class="space-y-3 text-sm font-medium text-gray-700">
+                    <li class="flex items-center gap-2">
+                        <svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                        Fórmula com Laranja Moro e Cromo
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                        Zero Açúcar, Zero Glúten
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                        Aprovado pela ANVISA
+                    </li>
+                </ul>
+
+                <div class="pt-6">
+                    <button onclick="document.getElementById('offer').scrollIntoView({ behavior: 'smooth' })" 
+                        class="w-full md:w-auto flex items-center justify-center gap-2 px-8 py-4 rounded-lg font-bold text-lg uppercase tracking-wide transition-all duration-300 transform hover:scale-105 shadow-xl bg-accentRed text-white hover:bg-accentRedHover animate-pulse">
+                        QUERO SECAR AGORA
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                        </svg>
+                    </button>
+                    <div class="flex items-center gap-2 mt-3 text-xs text-gray-500 justify-center md:justify-start">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                        Frete Rápido para todo Brasil
+                    </div>
                 </div>
-             </div>
-          </div>
-        </div>
-      </section>
+            </div>
 
-      {/* INGREDIENTES / SOLUÇÃO */}
-      <section className="py-16 bg-white">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-extrabold text-[#5D3A75] mb-4">Por que o <span className="text-[#D82C2C]">MounjaFit</span> funciona?</h2>
-            <p className="text-gray-600 max-w-2xl mx-auto">Uma combinação sinérgica de ingredientes naturais que atuam nas 3 frentes do emagrecimento: Queima, Apetite e Ansiedade.</p>
-          </div>
+            <!-- Imagem do Produto (CSS Puro para Mockup) -->
+            <div class="order-1 md:order-2 flex justify-center relative">
+                <!-- Efeito Glow de Fundo -->
+                <div class="absolute inset-0 bg-gradient-to-tr from-primaryPurple to-accentRed rounded-full blur-[80px] opacity-20 transform scale-75"></div>
+                
+                <!-- Mockup Pote MounjaFit -->
+                <div class="relative w-64 h-[24rem] z-10 transition-transform duration-500 hover:scale-105">
+                    <div class="w-full h-full bg-white rounded-3xl shadow-2xl flex flex-col items-center overflow-hidden border border-gray-200 relative">
+                        <!-- Tampa -->
+                        <div class="w-full h-16 bg-white border-b border-gray-300 shadow-sm z-20 flex flex-col justify-center gap-1 px-4">
+                            <div class="w-full h-[1px] bg-gray-200"></div>
+                            <div class="w-full h-[1px] bg-gray-200"></div>
+                            <div class="w-full h-[1px] bg-gray-200"></div>
+                        </div>
+                        
+                        <!-- Rótulo -->
+                        <div class="absolute top-16 bottom-0 left-0 right-0 bg-white flex flex-col">
+                            <!-- Faixa Vermelha Superior -->
+                            <div class="h-6 w-full bg-accentRed"></div>
+                            
+                            <div class="flex-1 flex flex-col items-center p-6 text-center">
+                                <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-4">HB Nutrition</p>
+                                
+                                <!-- Logo no Rótulo -->
+                                <div class="mb-4 flex items-center justify-center">
+                                    <span class="text-primaryPurple font-extrabold text-3xl tracking-tighter">Mounja</span>
+                                    <div class="bg-primaryPurple text-white px-1 ml-0.5 rounded-sm transform -skew-x-12">
+                                        <span class="font-bold text-xl transform skew-x-12 block">Fit</span>
+                                    </div>
+                                </div>
+                                
+                                <p class="text-[9px] bg-gray-100 px-2 py-1 rounded text-accentRed font-bold mb-6">SUPLEMENTO ALIMENTAR EM CÁPSULAS</p>
+                                
+                                <!-- Ícone Chama -->
+                                <div class="w-16 h-16 rounded-full border-2 border-primaryPurple flex items-center justify-center mb-2">
+                                    <svg class="w-8 h-8 text-primaryPurple" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M12 2c0 0-8 6-8 12 0 5.5 4.5 10 10 10s10-4.5 10-10c0-6-8-12-8-12zm0 20c-4.4 0-8-3.6-8-8 0-3.9 5-8.9 8-10.6 3 1.7 8 6.7 8 10.6 0 4.4-3.6 8-8 8z"/>
+                                        <path d="M12 18c-1.7 0-3-1.3-3-3 0-1.7 3-5 3-5s3 3.3 3 5c0 1.7-1.3 3-3 3z"/>
+                                    </svg>
+                                </div>
+                                <p class="text-[8px] text-primaryPurple font-bold uppercase ring-1 ring-primaryPurple rounded-full px-2 py-0.5">Fonte de Cromo</p>
+                            </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {pageData.benefits.map((item, idx) => (
-              <div key={idx} className="bg-[#F8F5FA] p-6 rounded-xl border border-gray-100 hover:border-[#5D3A75] transition group">
-                <div className="w-12 h-12 bg-white rounded-lg flex items-center justify-center text-[#5D3A75] shadow-sm mb-4 group-hover:bg-[#5D3A75] group-hover:text-white transition">
-                  {item.icon}
-                </div>
-                <h3 className="font-bold text-lg text-[#2D2D2D] mb-2">{item.title}</h3>
-                <p className="text-sm text-gray-600 leading-relaxed">{item.text}</p>
-              </div>
-            ))}
-          </div>
-
-          {/* Lista Ingredientes */}
-          <div className="mt-12 flex flex-wrap justify-center gap-3">
-            {pageData.ingredients.map((ing, i) => (
-              <span key={i} className="px-4 py-2 bg-gray-50 border border-gray-200 rounded-full text-sm font-semibold text-gray-700 flex items-center gap-2">
-                <CheckCircle2 size={14} className="text-[#5D3A75]" /> {ing}
-              </span>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* OFERTA */}
-      <section id="offer" className="py-20 bg-[#5D3A75] relative overflow-hidden">
-        {/* Background Pattern */}
-        <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'radial-gradient(circle, #ffffff 1px, transparent 1px)', backgroundSize: '20px 20px' }}></div>
-        
-        <div className="container mx-auto px-4 relative z-10">
-          <div className="text-center mb-12 text-white">
-            <h2 className="text-3xl md:text-4xl font-extrabold mb-4">Ofertas Exclusivas</h2>
-            <p className="text-purple-200">Escolha o kit ideal para o seu objetivo de peso.</p>
-          </div>
-
-          <div className="grid md:grid-cols-4 gap-4 max-w-6xl mx-auto items-center">
-             {pageData.pricing.map((plan) => (
-               <div 
-                 key={plan.id} 
-                 className={`
-                   relative bg-white rounded-xl overflow-hidden flex flex-col
-                   ${plan.highlight ? 'h-[520px] shadow-2xl scale-105 z-20 border-4 border-[#D82C2C]' : 'h-[420px] shadow-lg border border-gray-200 opacity-95 hover:opacity-100'}
-                 `}
-               >
-                 {plan.tag && (
-                   <div className="bg-[#D82C2C] text-white text-center py-2 font-bold text-xs uppercase animate-pulse">
-                     {plan.tag}
-                   </div>
-                 )}
-                 {!plan.tag && plan.highlight && (
-                   <div className="bg-[#5D3A75] text-white text-center py-1 font-bold text-xs uppercase">
-                     Mais Vendido
-                   </div>
-                 )}
-
-                 <div className="p-6 flex-1 flex flex-col text-center">
-                    <h3 className="text-gray-500 font-bold text-sm uppercase tracking-wider mb-2">{plan.title}</h3>
-                    <div className="mb-4">
-                      <p className="text-2xl font-extrabold text-[#5D3A75] leading-none">{plan.qtd}</p>
-                      <p className="text-xs text-[#D82C2C] font-bold mt-1">{plan.subtext}</p>
+                            <!-- Faixa Roxa Inferior -->
+                            <div class="h-10 w-full bg-primaryPurple flex items-center justify-center">
+                                <p class="text-white text-[10px] font-bold uppercase">Uso Oral | 60 Cápsulas</p>
+                            </div>
+                        </div>
                     </div>
                     
-                    {/* Imagem do Kit (Simulada) */}
-                    <div className="flex-1 flex items-center justify-center my-2">
-                       <div className="flex -space-x-4">
-                          {plan.id === 2 ? (
-                            // Kit 4 Potes
-                            <>
-                              {[1,2,3,4].map(k => (
-                                <div key={k} className="w-12 h-16 bg-gray-200 border border-gray-300 rounded-md shadow-sm relative">
-                                   <div className="absolute bottom-0 w-full h-2 bg-[#5D3A75]"></div>
-                                   {k > 2 && <div className="absolute -top-2 -right-2 bg-green-500 text-white text-[8px] px-1 rounded font-bold">GRÁTIS</div>}
-                                </div>
-                              ))}
-                            </>
-                          ) : (
-                             // Outros Kits
-                             [...Array(plan.id === 1 ? 1 : plan.id === 3 ? 2 : 3)].map((_, k) => (
-                                <div key={k} className="w-12 h-16 bg-gray-200 border border-gray-300 rounded-md shadow-sm relative">
-                                  <div className="absolute bottom-0 w-full h-2 bg-[#5D3A75]"></div>
-                                </div>
-                             ))
-                          )}
-                       </div>
+                    <!-- Badge Flutuante -->
+                    <div class="absolute -top-4 -right-4 bg-accentRed text-white w-20 h-20 rounded-full flex flex-col items-center justify-center shadow-lg animate-bounce border-4 border-white z-30">
+                        <span class="text-xl font-bold">-5kg</span>
+                        <span class="text-[9px] uppercase font-bold">no 1º Mês</span>
                     </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
-                    <div className="border-t border-gray-100 pt-4 mt-2">
-                       {plan.oldPrice && <p className="text-gray-400 text-sm line-through">De R$ {plan.oldPrice}</p>}
-                       <p className="text-gray-600 text-xs">Por apenas:</p>
-                       <div className="text-[#5D3A75] font-extrabold text-3xl">
-                          R$ {plan.price}
-                       </div>
+    <!-- BENEFÍCIOS -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-extrabold text-primaryPurple mb-4">Por que o <span class="text-accentRed">MounjaFit</span> funciona?</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Uma combinação sinérgica de ingredientes naturais que atuam nas 3 frentes do emagrecimento: Queima, Apetite e Ansiedade.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Item 1 -->
+                <div class="bg-lightBg p-6 rounded-xl border border-gray-100 hover:border-primaryPurple transition group hover:shadow-lg">
+                    <div class="w-12 h-12 bg-white rounded-lg flex items-center justify-center text-primaryPurple shadow-sm mb-4 group-hover:bg-primaryPurple group-hover:text-white transition">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.879 16.121A3 3 0 1012.015 11L11 14H9c0 .768.293 1.536.879 2.121z"></path></svg>
                     </div>
-                 </div>
-                 
-                 <div className="p-4">
-                    <Button 
-                      red={plan.highlight} 
-                      className={`w-full text-sm py-3 ${!plan.highlight ? 'bg-gray-800 hover:bg-black' : ''}`}
-                      onClick={() => alert(`Você escolheu: ${plan.qtd}`)}
-                    >
-                      COMPRAR
-                    </Button>
-                 </div>
-               </div>
-             ))}
-          </div>
+                    <h3 class="font-bold text-lg text-gray-800 mb-2">Queima Acelerada</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">Transforma gordura estocada em energia com a termogênese do Café Verde.</p>
+                </div>
 
-          {/* Aviso de Garantia */}
-          <div className="mt-12 text-center text-white/80 text-sm flex justify-center items-center gap-2">
-            <ShieldCheck /> Garantia Blindada de 30 Dias. Risco Zero.
-          </div>
+                <!-- Item 2 -->
+                <div class="bg-lightBg p-6 rounded-xl border border-gray-100 hover:border-primaryPurple transition group hover:shadow-lg">
+                    <div class="w-12 h-12 bg-white rounded-lg flex items-center justify-center text-primaryPurple shadow-sm mb-4 group-hover:bg-primaryPurple group-hover:text-white transition">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"></path></svg>
+                    </div>
+                    <h3 class="font-bold text-lg text-gray-800 mb-2">Fim da Compulsão</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">O Picolinato de Cromo bloqueia o desejo incontrolável por doces.</p>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="bg-lightBg p-6 rounded-xl border border-gray-100 hover:border-primaryPurple transition group hover:shadow-lg">
+                    <div class="w-12 h-12 bg-white rounded-lg flex items-center justify-center text-primaryPurple shadow-sm mb-4 group-hover:bg-primaryPurple group-hover:text-white transition">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3"></path></svg>
+                    </div>
+                    <h3 class="font-bold text-lg text-gray-800 mb-2">Redução de Medidas</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">A Laranja Moro atua diretamente na gordura abdominal resistente.</p>
+                </div>
+
+                <!-- Item 4 -->
+                <div class="bg-lightBg p-6 rounded-xl border border-gray-100 hover:border-primaryPurple transition group hover:shadow-lg">
+                    <div class="w-12 h-12 bg-white rounded-lg flex items-center justify-center text-primaryPurple shadow-sm mb-4 group-hover:bg-primaryPurple group-hover:text-white transition">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                    </div>
+                    <h3 class="font-bold text-lg text-gray-800 mb-2">Ansiedade Zero</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">Contém L-Teanina para manter você focado e tranquilo durante o processo.</p>
+                </div>
+            </div>
+
+            <!-- Ingredientes Tags -->
+            <div class="mt-12 flex flex-wrap justify-center gap-3">
+                <span class="px-4 py-2 bg-gray-50 border border-gray-200 rounded-full text-sm font-semibold text-gray-700 flex items-center gap-2">
+                    <svg class="w-4 h-4 text-primaryPurple" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                    Laranja Moro
+                </span>
+                <span class="px-4 py-2 bg-gray-50 border border-gray-200 rounded-full text-sm font-semibold text-gray-700 flex items-center gap-2">
+                    <svg class="w-4 h-4 text-primaryPurple" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                    Café Verde
+                </span>
+                <span class="px-4 py-2 bg-gray-50 border border-gray-200 rounded-full text-sm font-semibold text-gray-700 flex items-center gap-2">
+                    <svg class="w-4 h-4 text-primaryPurple" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                    Picolinato de Cromo
+                </span>
+                <span class="px-4 py-2 bg-gray-50 border border-gray-200 rounded-full text-sm font-semibold text-gray-700 flex items-center gap-2">
+                    <svg class="w-4 h-4 text-primaryPurple" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                    Feno Grego
+                </span>
+            </div>
         </div>
-      </section>
+    </section>
 
-      {/* FAQ */}
-      <section className="py-16 bg-[#F8F5FA]">
-        <div className="container mx-auto px-4 max-w-2xl">
-          <div className="text-center mb-8">
-            <h2 className="text-2xl font-bold text-[#5D3A75]">Dúvidas Frequentes</h2>
-          </div>
-          <div className="space-y-3">
-            {pageData.faq.map((item, idx) => (
-              <div key={idx} className="bg-white rounded-lg shadow-sm overflow-hidden">
-                <button 
-                  onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
-                  className="w-full flex justify-between items-center p-4 text-left font-bold text-gray-700 hover:text-[#5D3A75] transition"
-                >
-                  {item.q}
-                  {openFaq === idx ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
-                </button>
-                {openFaq === idx && (
-                  <div className="p-4 pt-0 text-gray-600 text-sm border-t border-gray-50">
-                    {item.a}
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
+    <!-- OFERTA (PREÇOS) -->
+    <section id="offer" class="py-20 bg-primaryPurple relative overflow-hidden">
+        <!-- Background Pattern -->
+        <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle, #ffffff 1px, transparent 1px); background-size: 20px 20px;"></div>
+        
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="text-center mb-12 text-white">
+                <h2 class="text-3xl md:text-4xl font-extrabold mb-4">Ofertas Exclusivas</h2>
+                <p class="text-purple-200">Escolha o kit ideal para o seu objetivo de peso.</p>
+            </div>
+
+            <!-- Grid de Preços -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto items-end">
+                
+                <!-- CARD 1 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-lg border border-gray-200 opacity-95 hover:opacity-100 transition transform hover:-translate-y-1 h-auto flex flex-col">
+                    <div class="p-6 text-center flex-1">
+                        <h3 class="text-gray-500 font-bold text-sm uppercase tracking-wider mb-2">EXPERIMENTAR</h3>
+                        <div class="mb-4">
+                            <p class="text-2xl font-extrabold text-primaryPurple leading-none">1 Pote</p>
+                            <p class="text-xs text-accentRed font-bold mt-1">Para perder até 3kg</p>
+                        </div>
+                        
+                        <!-- Ícone Pote -->
+                        <div class="flex justify-center my-4">
+                            <div class="w-12 h-16 bg-gray-200 border border-gray-300 rounded-md shadow-sm relative"><div class="absolute bottom-0 w-full h-2 bg-primaryPurple"></div></div>
+                        </div>
+
+                        <div class="border-t border-gray-100 pt-4">
+                            <p class="text-gray-400 text-sm line-through">De R$ 197,00</p>
+                            <p class="text-gray-600 text-xs">Por apenas:</p>
+                            <div class="text-primaryPurple font-extrabold text-3xl">R$ 148,00</div>
+                        </div>
+                    </div>
+                    <div class="p-4 bg-gray-50">
+                        <button onclick="alert('Produto adicionado ao carrinho!')" class="w-full py-3 bg-gray-800 text-white rounded-lg font-bold text-sm hover:bg-black transition">COMPRAR</button>
+                    </div>
+                </div>
+
+                <!-- CARD 2 (DESTAQUE) -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-2xl border-4 border-accentRed transform scale-105 z-20 flex flex-col h-auto relative">
+                    <div class="bg-accentRed text-white text-center py-2 font-bold text-xs uppercase animate-pulse">
+                        ESTOQUE LIMITADO 🚨
+                    </div>
+                    <div class="p-6 text-center flex-1">
+                        <h3 class="text-gray-500 font-bold text-sm uppercase tracking-wider mb-2">KIT QUEIMA TOTAL</h3>
+                        <div class="mb-4">
+                            <p class="text-3xl font-extrabold text-primaryPurple leading-none">LEVE 4, PAGUE 2</p>
+                            <p class="text-xs text-accentRed font-bold mt-1">OFERTA RELÂMPAGO (2 + 2 Grátis)</p>
+                        </div>
+                        
+                        <!-- Ícones Potes -->
+                        <div class="flex justify-center -space-x-3 my-4">
+                            <div class="w-12 h-16 bg-gray-200 border border-gray-300 rounded-md shadow-sm relative z-0"><div class="absolute bottom-0 w-full h-2 bg-primaryPurple"></div></div>
+                            <div class="w-12 h-16 bg-gray-200 border border-gray-300 rounded-md shadow-sm relative z-10"><div class="absolute bottom-0 w-full h-2 bg-primaryPurple"></div></div>
+                            <div class="w-12 h-16 bg-gray-200 border border-gray-300 rounded-md shadow-sm relative z-20"><div class="absolute bottom-0 w-full h-2 bg-primaryPurple"></div><div class="absolute -top-2 -right-2 bg-green-500 text-white text-[8px] px-1 rounded font-bold">GRÁTIS</div></div>
+                            <div class="w-12 h-16 bg-gray-200 border border-gray-300 rounded-md shadow-sm relative z-30"><div class="absolute bottom-0 w-full h-2 bg-primaryPurple"></div><div class="absolute -top-2 -right-2 bg-green-500 text-white text-[8px] px-1 rounded font-bold">GRÁTIS</div></div>
+                        </div>
+
+                        <div class="border-t border-gray-100 pt-4">
+                            <p class="text-gray-400 text-sm line-through">De R$ 596,00</p>
+                            <p class="text-gray-600 text-xs">Por apenas:</p>
+                            <div class="text-primaryPurple font-extrabold text-4xl">R$ 178,00</div>
+                        </div>
+                    </div>
+                    <div class="p-4 bg-gray-50">
+                        <button onclick="alert('Você escolheu a melhor oferta!')" class="w-full py-4 bg-accentRed text-white rounded-lg font-bold text-lg hover:bg-accentRedHover transition shadow-lg">COMPRAR AGORA</button>
+                    </div>
+                </div>
+
+                <!-- CARD 3 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-lg border border-gray-200 opacity-95 hover:opacity-100 transition transform hover:-translate-y-1 h-auto flex flex-col">
+                    <div class="p-6 text-center flex-1">
+                        <h3 class="text-gray-500 font-bold text-sm uppercase tracking-wider mb-2">TRATAMENTO PADRÃO</h3>
+                        <div class="mb-4">
+                            <p class="text-2xl font-extrabold text-primaryPurple leading-none">2 Potes</p>
+                            <p class="text-xs text-accentRed font-bold mt-1">Para perder até 6kg</p>
+                        </div>
+                        
+                        <!-- Ícones Potes -->
+                        <div class="flex justify-center -space-x-2 my-4">
+                            <div class="w-12 h-16 bg-gray-200 border border-gray-300 rounded-md shadow-sm relative"><div class="absolute bottom-0 w-full h-2 bg-primaryPurple"></div></div>
+                            <div class="w-12 h-16 bg-gray-200 border border-gray-300 rounded-md shadow-sm relative"><div class="absolute bottom-0 w-full h-2 bg-primaryPurple"></div></div>
+                        </div>
+
+                        <div class="border-t border-gray-100 pt-4">
+                            <p class="text-gray-400 text-sm line-through">De R$ 394,00</p>
+                            <p class="text-gray-600 text-xs">Por apenas:</p>
+                            <div class="text-primaryPurple font-extrabold text-3xl">R$ 248,00</div>
+                        </div>
+                    </div>
+                    <div class="p-4 bg-gray-50">
+                        <button onclick="alert('Produto adicionado ao carrinho!')" class="w-full py-3 bg-gray-800 text-white rounded-lg font-bold text-sm hover:bg-black transition">COMPRAR</button>
+                    </div>
+                </div>
+
+                <!-- CARD 4 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-lg border border-gray-200 opacity-95 hover:opacity-100 transition transform hover:-translate-y-1 h-auto flex flex-col">
+                    <div class="p-6 text-center flex-1">
+                        <h3 class="text-gray-500 font-bold text-sm uppercase tracking-wider mb-2">MANUTENÇÃO</h3>
+                        <div class="mb-4">
+                            <p class="text-2xl font-extrabold text-primaryPurple leading-none">3 Potes</p>
+                            <p class="text-xs text-accentRed font-bold mt-1">Tratamento Longo</p>
+                        </div>
+                        
+                        <!-- Ícones Potes -->
+                        <div class="flex justify-center -space-x-2 my-4">
+                            <div class="w-12 h-16 bg-gray-200 border border-gray-300 rounded-md shadow-sm relative"><div class="absolute bottom-0 w-full h-2 bg-primaryPurple"></div></div>
+                            <div class="w-12 h-16 bg-gray-200 border border-gray-300 rounded-md shadow-sm relative"><div class="absolute bottom-0 w-full h-2 bg-primaryPurple"></div></div>
+                            <div class="w-12 h-16 bg-gray-200 border border-gray-300 rounded-md shadow-sm relative"><div class="absolute bottom-0 w-full h-2 bg-primaryPurple"></div></div>
+                        </div>
+
+                        <div class="border-t border-gray-100 pt-4">
+                            <p class="text-gray-400 text-sm line-through">De R$ 591,00</p>
+                            <p class="text-gray-600 text-xs">Por apenas:</p>
+                            <div class="text-primaryPurple font-extrabold text-3xl">R$ 398,00</div>
+                        </div>
+                    </div>
+                    <div class="p-4 bg-gray-50">
+                        <button onclick="alert('Produto adicionado ao carrinho!')" class="w-full py-3 bg-gray-800 text-white rounded-lg font-bold text-sm hover:bg-black transition">COMPRAR</button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Garantia -->
+            <div class="mt-12 text-center text-white/80 text-sm flex justify-center items-center gap-2">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                <span>Garantia Blindada de 30 Dias. Risco Zero.</span>
+            </div>
         </div>
-      </section>
+    </section>
 
-      {/* WHATSAPP FLOAT */}
-      <a href="#" className="fixed bottom-6 left-6 bg-green-500 text-white p-4 rounded-full shadow-2xl hover:bg-green-600 transition z-40 animate-bounce">
-        <MessageCircle size={28} />
-      </a>
+    <!-- FAQ -->
+    <section class="py-16 bg-lightBg">
+        <div class="container mx-auto px-4 max-w-2xl">
+            <div class="text-center mb-8">
+                <h2 class="text-2xl font-bold text-primaryPurple">Dúvidas Frequentes</h2>
+            </div>
+            
+            <div class="space-y-3">
+                <!-- FAQ Item 1 -->
+                <div class="bg-white rounded-lg shadow-sm overflow-hidden">
+                    <button class="faq-toggle w-full flex justify-between items-center p-4 text-left font-bold text-gray-700 hover:text-primaryPurple transition focus:outline-none">
+                        <span>O MounjaFit tem efeitos colaterais?</span>
+                        <svg class="w-5 h-5 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="faq-content hidden p-4 pt-0 text-gray-600 text-sm border-t border-gray-50">
+                        Não. Diferente dos injetáveis sintéticos, o MounjaFit é 100% natural, composto por superalimentos e minerais, sem causar náuseas ou 'efeito rebote'.
+                    </div>
+                </div>
 
-      {/* FOOTER */}
-      <footer className="bg-[#2D2D2D] text-gray-500 py-8 text-center text-xs">
-        <div className="container mx-auto px-4">
-          <div className="mb-4">
-            <span className="text-white font-extrabold text-xl tracking-tighter">Mounja</span>
-            <span className="text-white font-bold text-xl">Fit</span>
-          </div>
-          <p className="mb-4">HB Nutrition © 2024. Todos os direitos reservados.</p>
-          <div className="flex justify-center gap-4 mb-4">
-            <a href="#" className="hover:text-white">Políticas</a>
-            <a href="#" className="hover:text-white">Termos</a>
-            <a href="#" className="hover:text-white">Contato</a>
-          </div>
-          <p className="opacity-50">Os resultados podem variar de pessoa para pessoa. Este produto não é um medicamento.</p>
+                <!-- FAQ Item 2 -->
+                <div class="bg-white rounded-lg shadow-sm overflow-hidden">
+                    <button class="faq-toggle w-full flex justify-between items-center p-4 text-left font-bold text-gray-700 hover:text-primaryPurple transition focus:outline-none">
+                        <span>Quantas cápsulas devo tomar?</span>
+                        <svg class="w-5 h-5 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="faq-content hidden p-4 pt-0 text-gray-600 text-sm border-t border-gray-50">
+                        Apenas 1 cápsula por dia, preferencialmente pela manhã para ativar o metabolismo o dia todo.
+                    </div>
+                </div>
+
+                <!-- FAQ Item 3 -->
+                <div class="bg-white rounded-lg shadow-sm overflow-hidden">
+                    <button class="faq-toggle w-full flex justify-between items-center p-4 text-left font-bold text-gray-700 hover:text-primaryPurple transition focus:outline-none">
+                        <span>Em quanto tempo vejo resultados?</span>
+                        <svg class="w-5 h-5 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="faq-content hidden p-4 pt-0 text-gray-600 text-sm border-t border-gray-50">
+                        Nossos clientes relatam redução de inchaço em 7 dias e perda de peso visível a partir da 3ª semana de uso contínuo.
+                    </div>
+                </div>
+                
+                 <!-- FAQ Item 4 -->
+                 <div class="bg-white rounded-lg shadow-sm overflow-hidden">
+                    <button class="faq-toggle w-full flex justify-between items-center p-4 text-left font-bold text-gray-700 hover:text-primaryPurple transition focus:outline-none">
+                        <span>A oferta Leve 4 Pague 2 é real?</span>
+                        <svg class="w-5 h-5 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="faq-content hidden p-4 pt-0 text-gray-600 text-sm border-t border-gray-50">
+                        Sim! É uma promoção de lançamento limitada ao estoque atual. Ao acabar, o preço voltará ao normal (R$ 596,00).
+                    </div>
+                </div>
+            </div>
         </div>
-      </footer>
+    </section>
 
-      {/* JSON EXPORT BUTTON */}
-      <button 
-        onClick={() => setShowJsonModal(true)}
-        className="fixed bottom-6 right-6 bg-[#5D3A75] text-white p-4 rounded-full shadow-2xl hover:bg-[#3f2552] transition-all z-50 flex items-center gap-2 group"
-      >
-        <Code size={20} />
-        <span className="max-w-0 overflow-hidden group-hover:max-w-xs transition-all duration-300 whitespace-nowrap">
-           Copiar JSON
-        </span>
-      </button>
-
-      {/* MODAL JSON */}
-      {showJsonModal && (
-        <div className="fixed inset-0 bg-black/80 z-[60] flex items-center justify-center p-4 backdrop-blur-sm">
-          <div className="bg-white rounded-xl w-full max-w-2xl max-h-[80vh] flex flex-col shadow-2xl">
-             <div className="p-4 border-b flex justify-between items-center bg-gray-50 rounded-t-xl">
-               <h3 className="font-bold text-[#5D3A75] flex items-center gap-2">
-                 <Code size={18} /> JSON Elementor
-               </h3>
-               <button onClick={() => setShowJsonModal(false)}><X size={24} className="text-gray-400" /></button>
-             </div>
-             <div className="p-6 overflow-auto bg-gray-900 text-green-400 font-mono text-xs">
-               <pre>{JSON.stringify(elementorJsonStructure, null, 2)}</pre>
-             </div>
-             <div className="p-4 border-t flex justify-end">
-               <button 
-                 onClick={copyToClipboard}
-                 className={`flex items-center gap-2 px-6 py-3 rounded-lg font-bold text-white transition ${copied ? 'bg-green-500' : 'bg-[#5D3A75]'}`}
-               >
-                 {copied ? 'Copiado!' : 'Copiar Código'}
-               </button>
-             </div>
-          </div>
+    <!-- FOOTER -->
+    <footer class="bg-gray-800 text-gray-500 py-8 text-center text-xs">
+        <div class="container mx-auto px-4">
+            <div class="mb-4">
+                <span class="text-white font-extrabold text-xl tracking-tighter">Mounja</span>
+                <span class="text-white font-bold text-xl">Fit</span>
+            </div>
+            <p class="mb-4">HB Nutrition © 2024. Todos os direitos reservados.</p>
+            <div class="flex justify-center gap-4 mb-4">
+                <a href="#" class="hover:text-white">Políticas</a>
+                <a href="#" class="hover:text-white">Termos</a>
+                <a href="#" class="hover:text-white">Contato</a>
+            </div>
+            <p class="opacity-50">Os resultados podem variar de pessoa para pessoa. Este produto não é um medicamento.</p>
         </div>
-      )}
+    </footer>
 
-    </div>
-  );
-}
+    <!-- WHATSAPP FLOAT -->
+    <a href="#" class="fixed bottom-6 left-6 bg-green-500 text-white p-4 rounded-full shadow-2xl hover:bg-green-600 transition z-40 animate-bounce-slow flex items-center justify-center">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+        </svg>
+    </a>
+
+    <!-- SCRIPTS DE INTERATIVIDADE -->
+    <script>
+        // FAQ Accordion
+        document.querySelectorAll('.faq-toggle').forEach(button => {
+            button.addEventListener('click', () => {
+                const content = button.nextElementSibling;
+                const icon = button.querySelector('svg');
+                
+                // Toggle current
+                content.classList.toggle('hidden');
+                
+                // Rotate Icon
+                if (content.classList.contains('hidden')) {
+                    icon.classList.remove('rotate-180');
+                } else {
+                    icon.classList.add('rotate-180');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
